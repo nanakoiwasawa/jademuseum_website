@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翡翠美術館 | The Jade Museum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'jade-dark': '#062C30',
+                        'jade-main': '#055E68',
+                        'gold-accent': '#D4AF37',
+                        'cream-light': '#F5F5DC',
+                        'charcoal': '#1A1A1A',
+                    },
+                    fontFamily: {
+                        serif: ['"Zen Old Mincho"', 'serif'],
+                        sans: ['"Zen Kaku Gothic New"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'pattern-deco': "url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'none\\' fill-rule=\\'evenodd\\'%3E%3Cg fill=\\'%23D4AF37\\' fill-opacity=\\'0.05\\'%3E%3Cpath d=\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Zen+Old+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Art Deco Styling */
+        body {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            background-color: #062C30;
+            color: #F5F5DC;
+        }
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Zen Old Mincho', serif;
+        }
+        
+        .deco-border {
+            border: 1px solid #D4AF37;
+            position: relative;
+        }
+        .deco-border::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid #D4AF37;
+            pointer-events: none;
+        }
+
+        .deco-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .deco-divider::before, .deco-divider::after {
+            content: '';
+            height: 1px;
+            background-color: #D4AF37;
+            flex-grow: 1;
+            margin: 0 1rem;
+        }
+        .deco-diamond {
+            width: 12px;
+            height: 12px;
+            background-color: #D4AF37;
+            transform: rotate(45deg);
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Image Hover Effect */
+        .art-card img {
+            transition: transform 0.5s ease;
+        }
+        .art-card:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-pattern-deco text-cream-light antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-jade-dark/95 backdrop-blur-sm border-b border-gold-accent/30 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-serif text-2xl tracking-widest text-gold-accent font-bold">翡翠美術館</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="hover:text-gold-accent px-3 py-2 transition-colors duration-300 font-serif text-sm tracking-widest">建築と歴史</a>
+                        <a href="#garden" class="hover:text-gold-accent px-3 py-2 transition-colors duration-300 font-serif text-sm tracking-widest">庭園</a>
+                        <a href="#exhibition" class="hover:text-gold-accent px-3 py-2 transition-colors duration-300 font-serif text-sm tracking-widest">展覧会</a>
+                        <a href="#visit" class="hover:text-gold-accent px-3 py-2 transition-colors duration-300 font-serif text-sm tracking-widest">来館案内</a>
+                        <button class="border border-gold-accent text-gold-accent hover:bg-gold-accent hover:text-jade-dark px-6 py-2 transition-all duration-300 font-serif text-sm">チケット予約</button>
+                    </div>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gold-accent hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-jade-dark border-b border-gold-accent" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block hover:text-gold-accent px-3 py-2 font-serif">建築と歴史</a>
+                <a href="#garden" class="block hover:text-gold-accent px-3 py-2 font-serif">庭園</a>
+                <a href="#exhibition" class="block hover:text-gold-accent px-3 py-2 font-serif">展覧会</a>
+                <a href="#visit" class="block hover:text-gold-accent px-3 py-2 font-serif">来館案内</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Placeholder for Hero Image: A dark, moody shot of an Art Deco building facade -->
+            <img src="https://images.unsplash.com/photo-1550948537-130a1ce83314?q=80&w=2072&auto=format&fit=crop" alt="Museum Facade" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-jade-dark/30 via-jade-dark/50 to-jade-dark"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto border-y-2 border-gold-accent py-12 bg-jade-dark/40 backdrop-blur-sm">
+            <p class="text-gold-accent tracking-[0.3em] uppercase mb-4 text-sm md:text-base">The Jade Museum, Tokyo</p>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold font-serif mb-6 leading-tight text-cream-light">
+                都会の喧騒に<br><span class="text-gold-accent">静寂</span>と<span class="text-gold-accent">芸術</span>を
+            </h1>
+            <p class="text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto leading-relaxed opacity-90">
+                1920年代のアールデコ建築と、<br class="md:hidden">四季折々の表情を見せる庭園。<br>
+                時を超えた美の空間へようこそ。
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#exhibition" class="bg-gold-accent text-jade-dark px-8 py-3 font-serif hover:bg-white transition-colors duration-300 text-lg">現在の展示を見る</a>
+                <a href="#visit" class="border border-gold-accent text-gold-accent px-8 py-3 font-serif hover:bg-gold-accent hover:text-jade-dark transition-colors duration-300 text-lg">来館のご案内</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About: Architecture -->
+    <section id="about" class="py-24 px-4 bg-jade-dark relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative">
+                    <div class="deco-border p-2">
+                        <img src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?q=80&w=2070&auto=format&fit=crop" alt="Art Deco Interior" class="w-full h-auto grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 border-r-2 border-b-2 border-gold-accent hidden md:block"></div>
+                </div>
+                
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-px w-12 bg-gold-accent"></div>
+                        <span class="text-gold-accent tracking-widest uppercase font-serif">Architecture</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-serif mb-8 leading-snug">
+                        歴史を刻む<br>幾何学の美学
+                    </h2>
+                    <p class="text-gray-300 leading-8 mb-6 font-light">
+                        1927年、旧朝香宮邸として建設された当館は、アールデコ様式の粋を集めた歴史的建造物です。
+                        フランスの著名な装飾美術家アンリ・ラパンやルネ・ラリックらが手掛けた内装は、
+                        直線の美しさと植物の有機的なモチーフが見事に調和しています。
+                    </p>
+                    <p class="text-gray-300 leading-8 mb-8 font-light">
+                        床のモザイク、シャンデリアの輝き、そして壁面のレリーフ。
+                        細部に宿る職人たちの魂が、訪れる人々を100年前の華やかな時代へと誘います。
+                    </p>
+                    <a href="#" class="inline-flex items-center text-gold-accent hover:text-white transition-colors border-b border-gold-accent pb-1 font-serif">
+                        建築について詳しく見る
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garden Section -->
+    <section id="garden" class="py-24 bg-jade-main/20 relative">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-gold-accent/50 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-accent tracking-widest uppercase font-serif text-sm">The Garden</span>
+                <h2 class="text-3xl md:text-4xl font-serif mt-3 mb-6">都会の隠れ家、緑の庭園</h2>
+                <div class="deco-divider"><div class="deco-diamond"></div></div>
+                <p class="text-gray-300 leading-relaxed">
+                    美術館を囲む広大な庭園は、四季折々の草花が彩る都会のオアシスです。<br>
+                    鑑賞の余韻に浸りながら、木漏れ日の中で静かなひとときをお過ごしください。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Garden Card 1 -->
+                <div class="group relative overflow-hidden h-96 deco-border">
+                    <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=2032&auto=format&fit=crop" alt="Japanese Garden" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-jade-dark to-transparent">
+                        <h3 class="text-xl font-serif text-white mb-2">日本庭園</h3>
+                        <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                            池泉回遊式の伝統的な庭園。春には桜、秋には紅葉が水面を彩ります。
+                        </p>
+                    </div>
+                </div>
+                <!-- Garden Card 2 -->
+                <div class="group relative overflow-hidden h-96 deco-border mt-0 md:-mt-8">
+                    <img src="https://images.unsplash.com/photo-1466781783313-bb61d95499a9?q=80&w=2070&auto=format&fit=crop" alt="Western Garden" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-jade-dark to-transparent">
+                        <h3 class="text-xl font-serif text-white mb-2">西洋庭園</h3>
+                        <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                            幾何学的に配置された植栽と、アンティークなベンチが並ぶ安らぎの空間。
+                        </p>
+                    </div>
+                </div>
+                <!-- Garden Card 3 -->
+                <div class="group relative overflow-hidden h-96 deco-border">
+                    <img src="https://images.unsplash.com/photo-1599824634026-6a567677b102?q=80&w=2072&auto=format&fit=crop" alt="Tea House" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-jade-dark to-transparent">
+                        <h3 class="text-xl font-serif text-white mb-2">茶室「光華」</h3>
+                        <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                            重要文化財に指定されている茶室。特別公開日にはお抹茶を楽しめます。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exhibitions -->
+    <section id="exhibition" class="py-24 px-4 bg-jade-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-gold-accent/30 pb-6">
+                <div>
+                    <span class="text-gold-accent tracking-widest uppercase font-serif text-sm">Exhibitions</span>
+                    <h2 class="text-3xl md:text-4xl font-serif mt-2">開催中の展覧会</h2>
+                </div>
+                <a href="#" class="hidden md:inline-block text-gold-accent hover:text-white transition-colors font-serif text-sm mt-4 md:mt-0">
+                    展覧会一覧を見る &rarr;
+                </a>
+            </div>
+
+            <!-- Current Main Exhibition -->
+            <div class="relative group cursor-pointer mb-16">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
+                    <div class="md:col-span-7 h-[400px] md:h-[500px] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1549816576-f365066922df?q=80&w=2066&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-105 filter brightness-75 group-hover:brightness-100" alt="Exhibition Art">
+                        <div class="absolute top-4 left-4 bg-gold-accent text-jade-dark px-4 py-1 text-sm font-serif font-bold">開催中</div>
+                    </div>
+                    <div class="md:col-span-5 bg-jade-main/30 border border-gold-accent/30 border-l-0 p-8 md:p-12 flex flex-col justify-center relative">
+                        <div class="absolute -left-3 top-1/2 w-6 h-6 bg-gold-accent transform rotate-45 -translate-y-1/2 hidden md:block z-10"></div>
+                        <span class="text-gold-accent text-sm tracking-widest mb-3 block">2023.10.15 - 2024.01.20</span>
+                        <h3 class="text-2xl md:text-3xl font-serif mb-6 leading-tight group-hover:text-gold-accent transition-colors">
+                            アールデコの幻影：<br>ガラス工芸の煌めき展
+                        </h3>
+                        <p class="text-gray-300 font-light leading-relaxed mb-8 line-clamp-3">
+                            ルネ・ラリックを中心とした、1920-30年代のガラス工芸作品約100点を展示。
+                            光と影が織りなす幻想的な世界をご紹介します。
+                        </p>
+                        <span class="inline-block text-white border-b border-gold-accent pb-1 w-max group-hover:text-gold-accent transition-colors">詳細を見る</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Upcoming 1 -->
+                <div class="flex gap-6 items-center group cursor-pointer border-b border-gray-700 pb-8">
+                    <div class="w-32 h-32 flex-shrink-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1545989253-02cc26577f88?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Next Art">
+                    </div>
+                    <div>
+                        <span class="text-xs text-gold-accent border border-gold-accent px-2 py-0.5 mb-2 inline-block">次回予告</span>
+                        <p class="text-sm text-gray-400 mb-1">2024.02.01 - 04.15</p>
+                        <h4 class="text-xl font-serif group-hover:text-gold-accent transition-colors">モードの世紀：1920年代のファッション</h4>
+                    </div>
+                </div>
+                <!-- Upcoming 2 -->
+                <div class="flex gap-6 items-center group cursor-pointer border-b border-gray-700 pb-8">
+                    <div class="w-32 h-32 flex-shrink-0 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=2071&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Event">
+                    </div>
+                    <div>
+                        <span class="text-xs text-white bg-gray-700 px-2 py-0.5 mb-2 inline-block">イベント</span>
+                        <p class="text-sm text-gray-400 mb-1">2023.12.24</p>
+                        <h4 class="text-xl font-serif group-hover:text-gold-accent transition-colors">クリスマス・ナイトミュージアム コンサート</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit Info -->
+    <section id="visit" class="py-24 bg-cream-light text-jade-dark relative overflow-hidden">
+        <!-- Decorative bg element -->
+        <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full border-[20px] border-gold-accent/10"></div>
+        <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full border-[15px] border-jade-main/10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-jade-main tracking-widest uppercase font-serif text-sm font-bold">Information</span>
+                    <h2 class="text-3xl md:text-4xl font-serif mt-2 mb-8 text-jade-dark">ご利用案内</h2>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-xl font-serif border-l-4 border-gold-accent pl-4 mb-4 text-jade-main">開館時間</h3>
+                            <p class="text-lg font-bold mb-1">10:00 - 18:00</p>
+                            <p class="text-sm text-gray-600">※ 入館は17:30まで</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-serif border-l-4 border-gold-accent pl-4 mb-4 text-jade-main">休館日</h3>
+                            <p class="text-lg mb-1">毎週月曜日</p>
+                            <p class="text-sm text-gray-600">※ 祝日の場合は開館、翌平日休館 / 年末年始</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-serif border-l-4 border-gold-accent pl-4 mb-4 text-jade-main">入館料</h3>
+                            <table class="w-full text-left border-collapse">
+                                <tr class="border-b border-gray-300">
+                                    <td class="py-2">一般</td>
+                                    <td class="py-2 text-right font-bold">¥1,200</td>
+                                </tr>
+                                <tr class="border-b border-gray-300">
+                                    <td class="py-2">大学生・高校生</td>
+                                    <td class="py-2 text-right font-bold">¥800</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2">中学生以下</td>
+                                    <td class="py-2 text-right font-bold">無料</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <button class="mt-10 bg-jade-dark text-gold-accent px-8 py-3 w-full md:w-auto font-serif hover:bg-jade-main transition-colors shadow-lg">
+                        オンラインチケット購入
+                    </button>
+                </div>
+
+                <div class="h-full min-h-[400px] bg-gray-200 relative deco-border">
+                    <!-- Placeholder Map -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.7479756627584!2d139.7191!3d35.6365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b1784f4752b%3A0x6a10065097435272!2z5p2x5Lqs6YO95bqt5ZyS576O6KGT6aG4!5e0!3m2!1sja!2sjp!4v1700000000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="grayscale hover:grayscale-0 transition-all duration-500"></iframe>
+                    <div class="absolute bottom-4 left-4 bg-white/90 p-4 shadow-md backdrop-blur-sm">
+                        <p class="font-bold text-jade-dark">翡翠美術館</p>
+                        <p class="text-sm text-gray-600">〒108-0071 東京都港区白金台X-X-X</p>
+                        <p class="text-sm text-gray-600 mt-1">目黒駅・白金台駅より徒歩7分</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white border-t-4 border-gold-accent pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <span class="font-serif text-2xl tracking-widest text-gold-accent font-bold block mb-6">翡翠美術館</span>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        都会の喧騒の中に佇む、<br>
+                        アールデコの宝石箱。<br>
+                        心安らぐひとときを。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-gold-accent font-serif mb-4 text-sm tracking-widest uppercase">Explore</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">展覧会</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">コレクション</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">建築について</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">庭園だより</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-gold-accent font-serif mb-4 text-sm tracking-widest uppercase">Support</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">メンバーシップ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">寄付について</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">プレスリリース</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">採用情報</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-gold-accent font-serif mb-4 text-sm tracking-widest uppercase">Newsletter</h4>
+                    <p class="text-xs text-gray-500 mb-4">最新の展覧会情報やイベントのお知らせをお届けします。</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email Address" class="bg-gray-900 border border-gray-700 text-white px-3 py-2 text-sm w-full focus:outline-none focus:border-gold-accent">
+                        <button class="bg-gold-accent text-jade-dark px-4 py-2 text-sm font-serif hover:bg-white transition-colors">登録</button>
+                    </div>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="text-gray-500 hover:text-gold-accent transition-colors">Instagram</a>
+                        <a href="#" class="text-gray-500 hover:text-gold-accent transition-colors">Twitter</a>
+                        <a href="#" class="text-gray-500 hover:text-gold-accent transition-colors">Facebook</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2023 The Jade Museum, Tokyo. All Rights Reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-gray-400">プライバシーポリシー</a>
+                    <a href="#" class="hover:text-gray-400">サイトマップ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.replace('bg-jade-dark/95', 'bg-jade-dark');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.replace('bg-jade-dark', 'bg-jade-dark/95');
+            }
+        });
+    </script>
+</body>
+</html>
